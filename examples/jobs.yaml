@@ -3,17 +3,19 @@ create_secure_backup:
     - compress_files
     - encrypt_files
   run: |
-    echo "#1 - Creating secure backup from compressed and encrypted files..."
+    echo "#2 - Done creating secure backup."
     sleep 2
 
 compress_files:
   run: |
-    echo "#2 - Compressing files for backup..."
+    echo "#1 - Compressing files for backup..."
     sleep 2
 
 encrypt_files:
+  dependencies:
+    - compress_files
   run: |
-    echo "#3 - Encrypting files for secure backup..."
+    echo "#2 - Encrypting files for secure backup..."
     sleep 2
 
 undefined_job_should_not_trigger_any_errors:
@@ -22,6 +24,6 @@ upload_to_cloud:
   dependencies:
     - create_secure_backup
   run: |
-    echo "#4 - Uploading secure backup to cloud storage..."
+    echo "#3 - Uploading secure backup to cloud storage..."
     sleep 2
   
