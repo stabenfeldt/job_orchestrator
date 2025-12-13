@@ -12,7 +12,7 @@ A Python library for dependency-aware job orchestration using topological sortin
 - **Execute jobs as shell commands** in dependency order
 - Detect circular dependencies
 - Validate missing dependencies
-- CLI and Python API support
+- CLI support
 - Type-safe implementation with full type hints
 - Comprehensive test coverage
 
@@ -46,27 +46,6 @@ python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
 
 # Continue on failure
 python3 -m job_orchestrator.cli examples/jobs.yaml --execute --continue-on-failure
-```
-
-### Python API
-
-```python
-from job_orchestrator import JobQueue
-
-# From YAML file
-queue = JobQueue.from_yaml("examples/jobs.yaml")
-order = queue.get_execution_order()
-print(order)
-
-# Execute jobs
-success = queue.execute()
-
-# Programmatically
-queue = JobQueue()
-queue.add_job("compile", run="gcc -o app main.c")
-queue.add_job("test", dependencies=["compile"], run="./app --test")
-order = queue.get_execution_order()
-queue.execute()
 ```
 
 ## YAML Format
