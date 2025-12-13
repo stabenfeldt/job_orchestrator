@@ -27,10 +27,10 @@ python3 -m pytest tests/ --cov=job_orchestrator --cov-report=html
 
 Before submitting a PR, ensure:
 
-1. **Format code with Black:**
+1. **Format code with Ruff:**
 
    ```bash
-   python3 -m black src tests
+   python3 -m ruff format src tests
    ```
 
 2. **Lint with Ruff:**

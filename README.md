@@ -97,7 +97,7 @@ python3 -m pytest -v
 
 ```bash
 # Format code
-python3 -m black src tests
+python3 -m ruff format src tests
 
 # Lint
 python3 -m ruff check src tests

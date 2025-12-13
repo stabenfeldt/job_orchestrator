@@ -15,7 +15,7 @@ help:
 	@echo "  make coverage      Run tests with coverage report"
 	@echo ""
 	@echo "Code Quality:"
-	@echo "  make format        Format code with black"
+	@echo "  make format        Format code with ruff"
 	@echo "  make lint          Run ruff linter"
 	@echo "  make typecheck     Run mypy type checker"
 	@echo "  make quality       Run all quality checks (format + lint + type)"
@@ -70,8 +70,8 @@ coverage:
 
 # Code Quality
 format:
-	@echo "🎨 Formatting code with black..."
-	python3 -m black src tests demo.py
+	@echo "🎨 Formatting code with ruff..."
+	python3 -m ruff format src tests demo.py
 	@echo "✅ Code formatted"
 
 lint:

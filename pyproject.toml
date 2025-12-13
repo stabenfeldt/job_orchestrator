@@ -30,7 +30,6 @@ classifiers = [
 dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
-    "black>=23.0",
     "mypy>=1.0",
     "ruff>=0.1.0",
     "types-PyYAML>=6.0",
@@ -46,10 +45,6 @@ where = ["src"]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "--cov=job_orchestrator --cov-report=term-missing --cov-report=html"
-
-[tool.black]
-line-length = 88
-target-version = ['py39']
 
 [tool.ruff]
 line-length = 88
