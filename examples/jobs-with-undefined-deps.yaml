@@ -1,0 +1,36 @@
+create_secure_backup:
+  dependencies:
+    - compress_files
+    - encrypt_files
+  run: |
+    echo "#2 - Done creating secure backup."
+    sleep 2
+
+compress_files:
+  run: |
+    echo "#1 - Compressing files for backup..."
+    sleep 2
+
+encrypt_files:
+  dependencies:
+    - compress_files
+  run: |
+    echo "#2 - Encrypting files for secure backup..."
+    sleep 2
+
+undefined_job_should_not_trigger_any_errors:
+
+undefined_job_with_dependencies:
+  dependencies:
+    - non_existent_job
+  run: |
+    echo "This job has dependencies on a non-existent job."
+    sleep 2
+
+upload_to_cloud:
+  dependencies:
+    - create_secure_backup
+  run: |
+    echo "#3 - Uploading secure backup to cloud storage..."
+    sleep 2
+  
