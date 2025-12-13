@@ -14,13 +14,13 @@ Thank you for your interest in contributing to JobOrchestrator!
 ## Running Tests
 
 ```bash
-pytest tests/ -v
+python3 -m pytest tests/ -v
 ```
 
 With coverage:
 
 ```bash
-pytest tests/ --cov=jobqueue --cov-report=html
+python3 -m pytest tests/ --cov=job_orchestrator --cov-report=html
 ```
 
 ## Code Quality
@@ -30,25 +30,25 @@ Before submitting a PR, ensure:
 1. **Format code with Black:**
 
    ```bash
-   black src tests
+   python3 -m black src tests
    ```
 
 2. **Lint with Ruff:**
 
    ```bash
-   ruff check src tests
+   python3 -m ruff check src tests
    ```
 
 3. **Type check with mypy:**
 
    ```bash
-   mypy src
+   python3 -m mypy src
    ```
 
 4. **All tests pass:**
 
    ```bash
-   pytest tests/
+   python3 -m pytest tests/
    ```
 
 ## Pull Request Process
