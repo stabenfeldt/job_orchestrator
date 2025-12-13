@@ -15,13 +15,13 @@ Thank you for your interest in contributing to JobOrchestrator!
 
 ```bash
 pytest tests/ -v
-```text
+```
 
 With coverage:
 
 ```bash
 pytest tests/ --cov=jobqueue --cov-report=html
-```text
+```
 
 ## Code Quality
 
