@@ -141,4 +141,3 @@ MIT License - see LICENSE file for details.
 
 - Does not support parallel execution planning
 - Single dependency graph per queue instance
-- No job priority or weight system
