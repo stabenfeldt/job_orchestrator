@@ -31,16 +31,16 @@ pip install -e ".[dev]"
 
 ```bash
 # Show execution order
-python3 -m job_orchestrator.cli jobs.yaml
+python3 -m job_orchestrator.cli examples/jobs.yaml
 
 # Execute jobs
-python3 -m job_orchestrator.cli jobs.yaml --execute
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute
 
 # Execute with verbose output
-python3 -m job_orchestrator.cli jobs.yaml --execute -v
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
 
 # Continue on failure
-python3 -m job_orchestrator.cli jobs.yaml --execute --continue-on-failure
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute --continue-on-failure
 ```
 
 ### Python API
@@ -49,9 +49,9 @@ python3 -m job_orchestrator.cli jobs.yaml --execute --continue-on-failure
 from job_orchestrator import JobQueue
 
 # From YAML file
-queue = JobQueue.from_yaml("jobs.yaml")
+queue = JobQueue.from_yaml("examples/jobs.yaml")
 order = queue.get_execution_order()
-print(order)  # ['foo', 'job_a', 'job_d', 'job_b', 'job_c', 'job_e', 'job_c_2']
+print(order)
 
 # Execute jobs
 success = queue.execute()
