@@ -31,16 +31,16 @@ pip install -e ".[dev]"
 
 ```bash
 # Show execution order
-job-orchestrator jobs.yaml
+python3 -m job_orchestrator.cli jobs.yaml
 
 # Execute jobs
-job-orchestrator jobs.yaml --execute
+python3 -m job_orchestrator.cli jobs.yaml --execute
 
 # Execute with verbose output
-job-orchestrator jobs.yaml --execute -v
+python3 -m job_orchestrator.cli jobs.yaml --execute -v
 
 # Continue on failure
-job-orchestrator jobs.yaml --execute --continue-on-failure
+python3 -m job_orchestrator.cli jobs.yaml --execute --continue-on-failure
 ```
 
 ### Python API
