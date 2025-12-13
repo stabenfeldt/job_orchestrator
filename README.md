@@ -96,20 +96,33 @@ The `run:` field is optional. Jobs without it will be included in dependency res
 ### Running Tests
 
 ```bash
-pytest
+# Run all tests
+python3 -m pytest
+
+# Run with coverage
+python3 -m pytest --cov=job_orchestrator --cov-report=html
+
+# Run specific test file
+python3 -m pytest tests/test_queue.py -v
+
+# Run with verbose output
+python3 -m pytest -v
 ```
 
 ### Code Quality
 
 ```bash
 # Format code
-black src tests
+python3 -m black src tests
 
 # Lint
-ruff check src tests
+python3 -m ruff check src tests
 
 # Type check
-mypy src
+python3 -m mypy src
+
+# Run all quality checks
+make quality
 ```
 
 ## License
