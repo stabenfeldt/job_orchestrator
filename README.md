@@ -18,6 +18,8 @@ A Python library for dependency-aware job orchestration using topological sortin
 
 ## Installation
 
+**Requirements:** Python 3.9 or higher
+
 ```bash
 pip install -e .
 ```
