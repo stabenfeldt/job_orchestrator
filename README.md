@@ -17,13 +17,13 @@ A Python library for dependency-aware job orchestration using topological sortin
 
 ```bash
 pip install -e .
-```text
+```
 
 For development:
 
 ```bash
 pip install -e ".[dev]"
-```text
+```
 
 ## Usage
 
@@ -41,7 +41,7 @@ job-orchestrator jobs.yaml --execute -v
 
 # Continue on failure
 job-orchestrator jobs.yaml --execute --continue-on-failure
-```text
+```
 
 ### Python API
 
@@ -62,7 +62,7 @@ queue.add_job("compile", run="gcc -o app main.c")
 queue.add_job("test", dependencies=["compile"], run="./app --test")
 order = queue.get_execution_order()
 queue.execute()
-```text
+```
 
 ## YAML Format
 
@@ -87,7 +87,7 @@ upload_to_cloud:
     - create_secure_backup
   run: |
     echo "Uploading secure backup to cloud storage..."
-```text
+```
 
 The `run:` field is optional. Jobs without it will be included in dependency resolution but not execute any commands.
 
@@ -97,7 +97,7 @@ The `run:` field is optional. Jobs without it will be included in dependency res
 
 ```bash
 pytest
-```text
+```
 
 ### Code Quality
 
@@ -110,7 +110,7 @@ ruff check src tests
 
 # Type check
 mypy src
-```text
+```
 
 ## License
 
