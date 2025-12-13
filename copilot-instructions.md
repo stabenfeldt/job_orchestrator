@@ -419,10 +419,13 @@ ruff check src tests && \
 mypy src && \
 pytest tests/ -v
 
-# Commit
-git add .
-git commit -m "type: description"
-git push
+# Git commands (always use --no-pager to avoid hanging)
+git --no-pager status                # Check status
+git --no-pager diff                  # View changes
+git --no-pager log --oneline -5      # View recent commits
+git add .                            # Stage changes
+git commit -m "type: description"    # Commit
+git push                             # Push to remote
 ```text
 
 ## Learning Resources
@@ -444,6 +447,7 @@ These are not suggestions - they are **requirements**:
 6. ✅ Commits MUST be small and atomic
 7. ✅ Code MUST follow Clean Code principles
 8. ✅ Public APIs MUST have type hints and docstrings
+9. ✅ Git commands MUST use `--no-pager` to prevent interactive pagers
 
 **When in doubt:**
 
@@ -452,6 +456,12 @@ These are not suggestions - they are **requirements**:
 - If it's long, it should be split
 - If it's duplicated, it should be extracted
 - If it needs a comment, the code isn't clear enough
+
+**Git Best Practices:**
+
+- Always use `git --no-pager` for commands that might use a pager
+- Examples: `git --no-pager log`, `git --no-pager diff`, `git --no-pager show`
+- This prevents commands from hanging in interactive mode
 
 ---
 
