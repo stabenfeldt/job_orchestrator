@@ -1,5 +1,8 @@
 # JobOrchestrator
 
+[![CI](https://github.com/stabenfeldt/job_orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/stabenfeldt/job_orchestrator/actions/workflows/ci.yml)
+[![Dependabot Status](https://img.shields.io/badge/Dependabot-enabled-success.svg)](https://github.com/stabenfeldt/job_orchestrator/network/updates)
+
 A Python library for dependency-aware job orchestration using topological sorting.
 
 ## Features

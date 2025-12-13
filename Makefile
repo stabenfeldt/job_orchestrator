@@ -45,8 +45,22 @@ test:
 test-watch:
 	@echo "🔄 Running tests in watch mode (press Ctrl+C to stop)..."
 	@echo "   Tests will re-run automatically when files change"
-	python3 -m pytest tests/ -v --looponfail || \
-	python3 -m pytest-watch tests/ -v --runner="pytest -v"
+	@touch /tmp/.test-watch-marker
+	@while true; do \
+		python3 -m pytest tests/ -v; \
+		echo ""; \
+		echo "⏳ Waiting for file changes... (Ctrl+C to stop)"; \
+		if command -v fswatch >/dev/null 2>&1; then \
+			fswatch -1 src/ tests/; \
+		elif command -v inotifywait >/dev/null 2>&1; then \
+			inotifywait -r -e modify src/ tests/; \
+		else \
+			while ! find src/ tests/ -type f -newer /tmp/.test-watch-marker 2>/dev/null | grep -q .; do \
+				sleep 1; \
+			done; \
+			touch /tmp/.test-watch-marker; \
+		fi; \
+	done
 
 coverage:
 	@echo "📊 Running tests with coverage..."
