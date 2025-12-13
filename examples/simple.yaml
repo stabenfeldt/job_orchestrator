@@ -1,0 +1,11 @@
+# Example: Simple linear dependency chain
+compile:
+test:
+  dependencies:
+    - compile
+package:
+  dependencies:
+    - test
+deploy:
+  dependencies:
+    - package

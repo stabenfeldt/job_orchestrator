@@ -1,0 +1,21 @@
+create_secure_backup:
+  dependencies:
+    - compress_files
+    - encrypt_files
+  run: |
+    echo "Creating secure backup from compressed and encrypted files..."
+
+compress_files:
+  run: |
+    echo "Compressing files for backup..."
+
+encrypt_files:
+  run: |
+    echo "Encrypting files for secure backup..."
+
+upload_to_cloud:
+  dependencies:
+    - create_secure_backup
+  run: |
+    echo "Uploading secure backup to cloud storage..."
+  

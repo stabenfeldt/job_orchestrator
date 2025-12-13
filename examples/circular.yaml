@@ -1,0 +1,7 @@
+# Example: Circular dependency (will fail)
+job_a:
+  dependencies:
+    - job_b
+job_b:
+  dependencies:
+    - job_a
