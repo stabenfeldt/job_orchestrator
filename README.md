@@ -109,6 +109,17 @@ python3 -m mypy src
 make quality
 ```
 
+### Pre-commit Hook (Optional)
+
+To automatically run tests and quality checks before each commit:
+
+```bash
+cp pre-commit-hook.sh .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+```
+
+This ensures all commits pass tests, formatting, linting, and type checking.
+
 ## License
 
 MIT License - see LICENSE file for details.
