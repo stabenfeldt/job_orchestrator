@@ -11,6 +11,15 @@ Thank you for your interest in contributing to JobOrchestrator!
    pip install -e ".[dev]"
    ```
 
+3. Install git pre-commit hook:
+
+   ```bash
+   cp pre-commit-hook.sh .git/hooks/pre-commit
+   chmod +x .git/hooks/pre-commit
+   ```
+
+   This will automatically run tests, formatting, linting, and type checking before each commit.
+
 ## Running Tests
 
 ```bash

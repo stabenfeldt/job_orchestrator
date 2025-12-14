@@ -30,13 +30,13 @@ fi
 echo ""
 
 # 2. Check formatting
-echo "2️⃣  Checking code formatting (black)..."
-if python3 -m black --check src tests demo.py > /dev/null 2>&1; then
+echo "2️⃣  Checking code formatting (ruff)..."
+if python3 -m ruff format --check src tests demo.py > /dev/null 2>&1; then
     echo -e "${GREEN}✅ Code is properly formatted${NC}"
 else
     echo -e "${YELLOW}⚠️  Code needs formatting${NC}"
-    echo "Run: black src tests demo.py"
-    python3 -m black src tests demo.py
+    echo "Run: ruff format src tests demo.py"
+    python3 -m ruff format src tests demo.py
     echo -e "${GREEN}✅ Code has been auto-formatted${NC}"
     git add -u  # Add formatted files
 fi
