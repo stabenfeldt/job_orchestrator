@@ -34,6 +34,12 @@ A Python library for dependency-aware job orchestration using topological sortin
 3. **Try the example:**
 
    ```bash
+   python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
+   ```
+
+   Or if you've added Python's bin directory to your PATH:
+
+   ```bash
    job-orchestrator examples/jobs.yaml --execute -v
    ```
 
@@ -53,26 +59,26 @@ python3 -m pip install -e ".[dev]"
 
 ## Usage
 
-After installation, the `job-orchestrator` command will be available:
+The recommended way to run the CLI is:
 
 ```bash
 # Show execution order
-job-orchestrator examples/jobs.yaml
+python3 -m job_orchestrator.cli examples/jobs.yaml
 
 # Execute jobs
-job-orchestrator examples/jobs.yaml --execute
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute
 
 # Execute with verbose output
-job-orchestrator examples/jobs.yaml --execute -v
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
 
 # Continue on failure
-job-orchestrator examples/jobs.yaml --execute --continue-on-failure
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute --continue-on-failure
 ```
 
-Alternatively, you can use the module syntax:
+If you have Python's bin directory in your PATH, you can also use:
 
 ```bash
-python3 -m job_orchestrator.cli examples/jobs.yaml
+job-orchestrator examples/jobs.yaml
 ```
 
 ## YAML Format
