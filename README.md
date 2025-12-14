@@ -16,6 +16,27 @@ A Python library for dependency-aware job orchestration using topological sortin
 - Type-safe implementation with full type hints
 - Comprehensive test coverage
 
+## Getting Started
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com/stabenfeldt/job_orchestrator.git
+   cd job_orchestrator
+   ```
+
+2. **Install the package:**
+
+   ```bash
+   pip install -e .
+   ```
+
+3. **Try the example:**
+
+   ```bash
+   job-orchestrator examples/jobs.yaml --execute -v
+   ```
+
 ## Installation
 
 **Requirements:** Python 3.9 or higher
