@@ -32,20 +32,26 @@ pip install -e ".[dev]"
 
 ## Usage
 
-### Command Line
+After installation, the `job-orchestrator` command will be available:
 
 ```bash
 # Show execution order
-python3 -m job_orchestrator.cli examples/jobs.yaml
+job-orchestrator examples/jobs.yaml
 
 # Execute jobs
-python3 -m job_orchestrator.cli examples/jobs.yaml --execute
+job-orchestrator examples/jobs.yaml --execute
 
 # Execute with verbose output
-python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
+job-orchestrator examples/jobs.yaml --execute -v
 
 # Continue on failure
-python3 -m job_orchestrator.cli examples/jobs.yaml --execute --continue-on-failure
+job-orchestrator examples/jobs.yaml --execute --continue-on-failure
+```
+
+Alternatively, you can use the module syntax:
+
+```bash
+python3 -m job_orchestrator.cli examples/jobs.yaml
 ```
 
 ## YAML Format
