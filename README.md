@@ -27,23 +27,12 @@ A Python library for dependency-aware job orchestration using topological sortin
 
 2. **Install the package:**
 
-   For system-wide installation (recommended):
    ```bash
-   sudo python3 -m pip install -e .
-   ```
-
-   Or for user installation:
-   ```bash
-   python3 -m pip install --user -e .
+   python3 -m pip install -e .
    ```
 
 3. **Try the example:**
 
-   ```bash
-   job-orchestrator examples/jobs.yaml --execute -v
-   ```
-
-   If `job-orchestrator` is not found, use:
    ```bash
    python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
    ```
@@ -52,48 +41,30 @@ A Python library for dependency-aware job orchestration using topological sortin
 
 **Requirements:** Python 3.9 or higher
 
-For system-wide installation:
 ```bash
-sudo python3 -m pip install -e .
-```
-
-For user installation:
-```bash
-python3 -m pip install --user -e .
+python3 -m pip install -e .
 ```
 
 For development:
 
 ```bash
-sudo python3 -m pip install -e ".[dev]"
-```
-
-Or:
-
-```bash
-python3 -m pip install --user -e ".[dev]"
+python3 -m pip install -e ".[dev]"
 ```
 
 ## Usage
 
 ```bash
 # Show execution order
-job-orchestrator examples/jobs.yaml
+python3 -m job_orchestrator.cli examples/jobs.yaml
 
 # Execute jobs
-job-orchestrator examples/jobs.yaml --execute
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute
 
 # Execute with verbose output
-job-orchestrator examples/jobs.yaml --execute -v
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
 
 # Continue on failure
-job-orchestrator examples/jobs.yaml --execute --continue-on-failure
-```
-
-If `job-orchestrator` is not in your PATH, use the module syntax:
-
-```bash
-python3 -m job_orchestrator.cli examples/jobs.yaml
+python3 -m job_orchestrator.cli examples/jobs.yaml --execute --continue-on-failure
 ```
 
 ## YAML Format
