@@ -28,7 +28,7 @@ A Python library for dependency-aware job orchestration using topological sortin
 2. **Install the package:**
 
    ```bash
-   pip install -e .
+   python3 -m pip install -e .
    ```
 
 3. **Try the example:**
@@ -42,13 +42,13 @@ A Python library for dependency-aware job orchestration using topological sortin
 **Requirements:** Python 3.9 or higher
 
 ```bash
-pip install -e .
+python3 -m pip install -e .
 ```
 
 For development:
 
 ```bash
-pip install -e ".[dev]"
+python3 -m pip install -e ".[dev]"
 ```
 
 ## Usage
