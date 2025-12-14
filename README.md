@@ -27,58 +27,73 @@ A Python library for dependency-aware job orchestration using topological sortin
 
 2. **Install the package:**
 
+   For system-wide installation (recommended):
    ```bash
-   python3 -m pip install -e .
+   sudo python3 -m pip install -e .
+   ```
+
+   Or for user installation:
+   ```bash
+   python3 -m pip install --user -e .
    ```
 
 3. **Try the example:**
 
    ```bash
-   python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
+   job-orchestrator examples/jobs.yaml --execute -v
    ```
 
-   Or if you've added Python's bin directory to your PATH:
-
+   If `job-orchestrator` is not found, use:
    ```bash
-   job-orchestrator examples/jobs.yaml --execute -v
+   python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
    ```
 
 ## Installation
 
 **Requirements:** Python 3.9 or higher
 
+For system-wide installation:
 ```bash
-python3 -m pip install -e .
+sudo python3 -m pip install -e .
+```
+
+For user installation:
+```bash
+python3 -m pip install --user -e .
 ```
 
 For development:
 
 ```bash
-python3 -m pip install -e ".[dev]"
+sudo python3 -m pip install -e ".[dev]"
+```
+
+Or:
+
+```bash
+python3 -m pip install --user -e ".[dev]"
 ```
 
 ## Usage
 
-The recommended way to run the CLI is:
-
 ```bash
 # Show execution order
-python3 -m job_orchestrator.cli examples/jobs.yaml
+job-orchestrator examples/jobs.yaml
 
 # Execute jobs
-python3 -m job_orchestrator.cli examples/jobs.yaml --execute
+job-orchestrator examples/jobs.yaml --execute
 
 # Execute with verbose output
-python3 -m job_orchestrator.cli examples/jobs.yaml --execute -v
+job-orchestrator examples/jobs.yaml --execute -v
 
 # Continue on failure
-python3 -m job_orchestrator.cli examples/jobs.yaml --execute --continue-on-failure
+job-orchestrator examples/jobs.yaml --execute --continue-on-failure
 ```
 
-If you have Python's bin directory in your PATH, you can also use:
+If `job-orchestrator` is not in your PATH, use the module syntax:
 
 ```bash
-job-orchestrator examples/jobs.yaml
+python3 -m job_orchestrator.cli examples/jobs.yaml
 ```
 
 ## YAML Format
