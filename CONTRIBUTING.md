@@ -18,7 +18,8 @@ Thank you for your interest in contributing to JobOrchestrator!
    chmod +x .git/hooks/pre-commit
    ```
 
-   This will automatically run tests, formatting, linting, and type checking before each commit.
+   This will automatically run tests, formatting, linting, and type
+   checking before each commit.
 
 ## Running Tests
 

@@ -8,7 +8,7 @@ methodology.
 
 ### 1. Clean Code (Robert C. Martin)
 
-**Meaningful Names**
+#### Meaningful Names
 
 - Use intention-revealing names
 - Avoid disinformation and encodings
@@ -18,7 +18,7 @@ methodology.
 - Method names: verbs (e.g., `execute()`, `validate_dependencies()`)
 - One word per concept consistently
 
-**Functions**
+#### Functions
 
 - Small! Functions should do ONE thing
 - Maximum 20 lines (preferably < 10)
@@ -28,7 +28,7 @@ methodology.
 - No side effects - function does what name says
 - Command-Query Separation
 
-**Comments**
+#### Comments
 
 - Code should be self-documenting
 - Use docstrings for public APIs only
@@ -36,7 +36,7 @@ methodology.
 - No commented-out code
 - TODO comments must have tickets/issues
 
-**Formatting**
+#### Formatting
 
 - Vertical openness between concepts
 - Related code should appear vertically dense
@@ -44,21 +44,21 @@ methodology.
 - Maximum line length: 88 characters (Black default)
 - Consistent indentation (4 spaces in Python)
 
-**Error Handling**
+#### Error Handling
 
 - Use exceptions, not error codes
 - Custom exceptions for domain errors
 - Don't return None - raise or return valid object
 - Fail fast with clear error messages
 
-**Classes**
+#### Classes
 
 - Single Responsibility Principle (SRP)
 - Small classes (< 100 lines ideally)
 - High cohesion, low coupling
 - Open/Closed Principle - open for extension, closed for modification
 
-**SOLID Principles**
+#### SOLID Principles
 
 - **S**ingle Responsibility: One reason to change
 - **O**pen/Closed: Open for extension, closed for modification
@@ -68,13 +68,13 @@ methodology.
 
 ### 2. Test-Driven Development (TDD)
 
-**Red-Green-Refactor Cycle**
+#### Red-Green-Refactor Cycle
 
 1. 🔴 **Red**: Write a failing test first
 2. 🟢 **Green**: Write minimal code to pass
 3. 🔵 **Refactor**: Clean up while keeping tests green
 
-**Test-First Workflow**
+#### Test-First Workflow
 
 ```bash
 # 1. Write the test first
@@ -92,9 +92,9 @@ pytest tests/                 # All tests should PASS
 # 4. Commit
 git add .
 git commit -m "feat: add feature X with tests"
-```text
+```
 
-**Test Quality**
+#### Test Quality
 
 - Tests are first-class code - apply Clean Code here too
 - One assertion per test (or closely related assertions)
@@ -106,7 +106,7 @@ git commit -m "feat: add feature X with tests"
   - **S**elf-validating: Pass or fail, no manual checking
   - **T**imely: Written just before production code
 
-**Test Structure (AAA Pattern)**
+#### Test Structure (AAA Pattern)
 
 ```python
 def test_feature():
@@ -118,9 +118,9 @@ def test_feature():
     
     # Assert - Verify the outcome
     assert result == expected
-```text
+```
 
-**Test Naming Convention**
+#### Test Naming Convention
 
 ```python
 def test_<unit>_<scenario>_<expected_behavior>():
@@ -130,7 +130,7 @@ def test_<unit>_<scenario>_<expected_behavior>():
     test_execute_failed_job_stops_execution()
     """
     pass
-```text
+```
 
 ## Development Workflow
 
@@ -156,7 +156,7 @@ mypy src
 # 5. Check test coverage (optional but recommended)
 pytest tests/ --cov=src --cov-report=term-missing
 # ✅ Aim for >90% coverage on new code
-```text
+```
 
 ### Commit Guidelines
 
@@ -168,14 +168,14 @@ pytest tests/ --cov=src --cov-report=term-missing
 - ❌ Type checker shows errors (mypy)
 - ❌ Build is broken
 
-**Commit Often**
+#### Commit Often
 
 - Make small, atomic commits
 - Each commit should represent one logical change
 - Commit after each Red-Green-Refactor cycle
 - Typical session: 10-20+ commits (not 1-2)
 
-**Commit Message Format**
+#### Commit Message Format
 
 ```text
 <type>(<scope>): <subject>
@@ -183,7 +183,7 @@ pytest tests/ --cov=src --cov-report=term-missing
 <body>
 
 <footer>
-```text
+```
 
 **Types:**
 
@@ -203,7 +203,7 @@ git commit -m "test: add test for circular dependency detection"
 git commit -m "feat: implement circular dependency detection"
 git commit -m "refactor: extract validation logic to private method"
 git commit -m "docs: update README with execution examples"
-```text
+```
 
 ### Code Review Checklist
 
@@ -224,7 +224,7 @@ Before requesting review, ensure:
 
 ### Python Style
 
-**Type Hints (REQUIRED)**
+#### Type Hints (REQUIRED)
 
 ```python
 # ✅ Good
@@ -297,18 +297,18 @@ class JQ:  # Too short
     
     def check(self):  # Ambiguous
         pass
-```text
+```
 
 ### Testing Standards
 
-**Test Coverage Requirements**
+#### Test Coverage Requirements
 
 - New features: 100% coverage
 - Bug fixes: Add regression test first (TDD)
 - Refactoring: Tests must remain green
 - Overall project: Maintain >90%
 
-**Test Organization**
+#### Test Organization
 
 ```text
 tests/
@@ -337,7 +337,7 @@ def test_with_fixture(sample_queue: JobOrchestrator) -> None:
     """Test using the fixture."""
     order = sample_queue.get_execution_order()
     assert len(order) == 2
-```text
+```
 
 ### Code Smells to Avoid
 
@@ -370,7 +370,7 @@ def test_with_fixture(sample_queue: JobOrchestrator) -> None:
 [tool.black]
 line-length = 88
 target-version = ['py39']
-```text
+```
 
 ### Ruff (Linting)
 
@@ -379,7 +379,7 @@ target-version = ['py39']
 line-length = 88
 target-version = "py39"
 select = ["E", "F", "I", "N", "W", "UP"]
-```text
+```
 
 ### Mypy (Type Checking)
 
@@ -389,7 +389,7 @@ python_version = "3.9"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
-```text
+```
 
 ### Pytest (Testing)
 
@@ -398,7 +398,7 @@ disallow_untyped_defs = true
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "--cov=src --cov-report=term-missing --cov-report=html"
-```text
+```
 
 ## Quick Reference Commands
 
@@ -426,7 +426,7 @@ git --no-pager log --oneline -5      # View recent commits
 git add .                            # Stage changes
 git commit -m "type: description"    # Commit
 git push                             # Push to remote
-```text
+```
 
 ## Learning Resources
 

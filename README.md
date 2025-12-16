@@ -92,7 +92,8 @@ upload_to_cloud:
     echo "Uploading secure backup to cloud storage..."
 ```
 
-The `run:` field is optional. Jobs without it will be included in dependency resolution but not execute any commands.
+The `run:` field is optional. Jobs without it will be included in dependency
+resolution but not execute any commands.
 
 ## Development
 
@@ -145,10 +146,14 @@ MIT License - see LICENSE file for details.
 
 ## Assumptions and Design Decisions
 
-1. **Topological Sorting**: Uses Python's standard library `graphlib.TopologicalSorter` for reliable dependency resolution
-2. **Error Handling**: Raises clear exceptions for missing dependencies and circular references
-3. **YAML Structure**: Jobs without dependencies can have null value or empty dependencies list
-4. **Execution Order**: Returns one valid topological order (multiple valid orders may exist)
+1. **Topological Sorting**: Uses Python's standard library
+   `graphlib.TopologicalSorter` for reliable dependency resolution
+2. **Error Handling**: Raises clear exceptions for missing dependencies
+   and circular references
+3. **YAML Structure**: Jobs without dependencies can have null value or
+   empty dependencies list
+4. **Execution Order**: Returns one valid topological order (multiple
+   valid orders may exist)
 5. **Job Names**: Case-sensitive, must be valid YAML keys
 
 ## Known Limitations
