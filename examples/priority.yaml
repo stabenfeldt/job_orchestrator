@@ -1,0 +1,56 @@
+# Example demonstrating priority-based job execution
+# Jobs with higher priority numbers execute before those with lower numbers
+# Dependencies are always respected regardless of priority
+
+# Independent jobs - will execute in priority order (high to low)
+high_priority_task:
+  priority: 100
+  run: |
+    echo "High priority task (priority 100)"
+    sleep 1
+
+medium_priority_task:
+  priority: 50
+  run: |
+    echo "Medium priority task (priority 50)"
+    sleep 1
+
+low_priority_task:
+  priority: 10
+  run: |
+    echo "Low priority task (priority 10)"
+    sleep 1
+
+# Base job with low priority but will execute early due to dependencies
+foundation:
+  priority: 1
+  run: |
+    echo "Foundation task (priority 1) - executes first due to dependencies"
+    sleep 1
+
+# These jobs depend on foundation, so they wait despite higher priority
+dependent_high:
+  dependencies:
+    - foundation
+  priority: 80
+  run: |
+    echo "Dependent high priority task (priority 80)"
+    sleep 1
+
+dependent_medium:
+  dependencies:
+    - foundation
+  priority: 40
+  run: |
+    echo "Dependent medium priority task (priority 40)"
+    sleep 1
+
+# Final job depends on everything
+final_task:
+  dependencies:
+    - dependent_high
+    - dependent_medium
+  priority: 200
+  run: |
+    echo "Final task (priority 200) - executes last due to dependencies"
+    sleep 1

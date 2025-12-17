@@ -278,3 +278,175 @@ job_b:
         assert success is True
         content = output_file.read_text().strip().split("\n")
         assert content == ["A", "B"]
+
+
+class TestPriority:
+    """Test priority-based job execution."""
+
+    def test_priority_simple_no_dependencies(self) -> None:
+        """Test that jobs without dependencies execute in priority order."""
+        queue = JobQueue()
+        queue.add_job("low", priority=1)
+        queue.add_job("high", priority=10)
+        queue.add_job("medium", priority=5)
+
+        order = queue.get_execution_order()
+
+        # Higher priority should execute first
+        assert order.index("high") < order.index("medium")
+        assert order.index("medium") < order.index("low")
+
+    def test_priority_with_dependencies(self) -> None:
+        """Test that priority respects dependencies."""
+        queue = JobQueue()
+        queue.add_job("dependency", priority=1)
+        queue.add_job("high_priority", dependencies=["dependency"], priority=100)
+
+        order = queue.get_execution_order()
+
+        # Dependency must execute first despite lower priority
+        assert order.index("dependency") < order.index("high_priority")
+
+    def test_priority_complex_graph(self) -> None:
+        """Test priority with complex dependency graph."""
+        queue = JobQueue()
+        # Independent jobs with different priorities
+        queue.add_job("job_a", priority=5)
+        queue.add_job("job_b", priority=10)
+        queue.add_job("job_c", priority=1)
+
+        # Jobs depending on job_a
+        queue.add_job("job_d", dependencies=["job_a"], priority=20)
+        queue.add_job("job_e", dependencies=["job_a"], priority=15)
+
+        order = queue.get_execution_order()
+
+        # job_b (priority 10) should execute before job_a (priority 5)
+        assert order.index("job_b") < order.index("job_a")
+
+        # job_a should execute before job_c (priority 1)
+        assert order.index("job_a") < order.index("job_c")
+
+        # job_a must execute before its dependents
+        assert order.index("job_a") < order.index("job_d")
+        assert order.index("job_a") < order.index("job_e")
+
+        # Among job_a's dependents, higher priority executes first
+        assert order.index("job_d") < order.index("job_e")
+
+    def test_priority_default_zero(self) -> None:
+        """Test that default priority is 0."""
+        queue = JobQueue()
+        queue.add_job("default_priority")
+        queue.add_job("explicit_zero", priority=0)
+        queue.add_job("higher", priority=1)
+
+        order = queue.get_execution_order()
+
+        # Higher priority executes first
+        assert order.index("higher") < order.index("default_priority")
+        assert order.index("higher") < order.index("explicit_zero")
+
+    def test_priority_negative_values(self) -> None:
+        """Test that negative priority values work correctly."""
+        queue = JobQueue()
+        queue.add_job("negative", priority=-5)
+        queue.add_job("zero", priority=0)
+        queue.add_job("positive", priority=5)
+
+        order = queue.get_execution_order()
+
+        assert order.index("positive") < order.index("zero")
+        assert order.index("zero") < order.index("negative")
+
+    def test_priority_equal_priorities(self) -> None:
+        """Test behavior with equal priorities (should be stable)."""
+        queue = JobQueue()
+        queue.add_job("job_a", priority=5)
+        queue.add_job("job_b", priority=5)
+        queue.add_job("job_c", priority=5)
+
+        order = queue.get_execution_order()
+
+        # All jobs should be in the result
+        assert len(order) == 3
+        assert set(order) == {"job_a", "job_b", "job_c"}
+
+    def test_priority_from_yaml(self, tmp_path: Path) -> None:
+        """Test loading priority from YAML file."""
+        yaml_content = """
+job_a:
+  priority: 10
+job_b:
+  priority: 5
+job_c:
+  priority: 20
+"""
+        yaml_file = tmp_path / "jobs.yaml"
+        yaml_file.write_text(yaml_content)
+
+        queue = JobQueue.from_yaml(str(yaml_file))
+        order = queue.get_execution_order()
+
+        # Higher priority should execute first
+        assert order.index("job_c") < order.index("job_a")
+        assert order.index("job_a") < order.index("job_b")
+
+    def test_priority_yaml_with_dependencies(self, tmp_path: Path) -> None:
+        """Test priority and dependencies from YAML."""
+        yaml_content = """
+base:
+  priority: 1
+high_priority_dependent:
+  dependencies:
+    - base
+  priority: 100
+independent_high:
+  priority: 50
+"""
+        yaml_file = tmp_path / "jobs.yaml"
+        yaml_file.write_text(yaml_content)
+
+        queue = JobQueue.from_yaml(str(yaml_file))
+        order = queue.get_execution_order()
+
+        # independent_high should execute first (highest priority, no deps)
+        assert order.index("independent_high") < order.index("base")
+
+        # base must execute before its dependent
+        assert order.index("base") < order.index("high_priority_dependent")
+
+    def test_priority_execution_order_integration(self, tmp_path: Path) -> None:
+        """Integration test verifying priority affects actual execution order."""
+        output_file = tmp_path / "execution_order.txt"
+
+        queue = JobQueue()
+        queue.add_job("third", priority=1, run=f'echo "3" >> {output_file}')
+        queue.add_job("first", priority=10, run=f'echo "1" >> {output_file}')
+        queue.add_job("second", priority=5, run=f'echo "2" >> {output_file}')
+
+        success = queue.execute()
+
+        assert success is True
+        content = output_file.read_text().strip().split("\n")
+        assert content == ["1", "2", "3"]
+
+    def test_priority_with_diamond_dependency(self) -> None:
+        """Test priority with diamond dependency pattern."""
+        queue = JobQueue()
+        # Diamond: A -> B,C -> D
+        queue.add_job("A", priority=10)
+        queue.add_job("B", dependencies=["A"], priority=5)
+        queue.add_job("C", dependencies=["A"], priority=8)
+        queue.add_job("D", dependencies=["B", "C"], priority=20)
+
+        order = queue.get_execution_order()
+
+        # A must be first
+        assert order[0] == "A"
+
+        # C should execute before B (higher priority)
+        assert order.index("C") < order.index("B")
+
+        # D must be last (depends on both B and C)
+        assert order[-1] == "D"

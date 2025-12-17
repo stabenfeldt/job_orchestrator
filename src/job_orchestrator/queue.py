@@ -18,6 +18,7 @@ class Job:
         name: str,
         dependencies: Optional[list[str]] = None,
         run: Optional[str] = None,
+        priority: int = 0,
     ) -> None:
         """Initialize a job.
 
@@ -25,10 +26,12 @@ class Job:
             name: Unique identifier for the job
             dependencies: List of job names that must complete before this job
             run: Optional shell command to execute
+            priority: Priority value (higher numbers execute first, default 0)
         """
         self.name = name
         self.dependencies = dependencies or []
         self.run = run
+        self.priority = priority
 
     def execute(self) -> int:
         """Execute the job's run command if present.
@@ -74,6 +77,7 @@ class JobQueue:
         name: str,
         dependencies: Optional[list[str]] = None,
         run: Optional[str] = None,
+        priority: int = 0,
     ) -> None:
         """Add a job to the queue.
 
@@ -81,6 +85,7 @@ class JobQueue:
             name: Unique identifier for the job
             dependencies: List of job names that must complete before this job
             run: Optional shell command to execute
+            priority: Priority value (higher numbers execute first, default 0)
 
         Raises:
             ValueError: If job already exists
@@ -88,12 +93,13 @@ class JobQueue:
         if name in self._jobs:
             raise ValueError(f"Job '{name}' already exists")
 
-        self._jobs[name] = Job(name, dependencies, run)
+        self._jobs[name] = Job(name, dependencies, run, priority)
 
     def get_execution_order(self) -> list[str]:
         """Calculate and return a valid execution order for all jobs.
 
         Uses graphlib.TopologicalSorter for dependency resolution.
+        Jobs with higher priority execute first when dependencies allow.
 
         Returns:
             List of job names in valid execution order
@@ -111,11 +117,71 @@ class JobQueue:
 
         try:
             sorter = TopologicalSorter(graph)
-            return list(sorter.static_order())
+            # Get the base topological order
+            base_order = list(sorter.static_order())
+
+            # Sort by priority (higher first) while maintaining topo order
+            return self._apply_priority_sort(base_order)
         except CycleError as e:
             raise CircularDependencyError(
                 "Circular dependency detected in job graph"
             ) from e
+
+    def _apply_priority_sort(self, topo_order: list[str]) -> list[str]:
+        """Apply priority-based sorting while respecting dependencies.
+
+        Args:
+            topo_order: Base topological order from graphlib
+
+        Returns:
+            Priority-sorted order that respects dependencies
+        """
+        # Build a set of all dependencies for each job (transitive closure)
+        all_deps: dict[str, set[str]] = {}
+        for job_name in self._jobs:
+            all_deps[job_name] = self._get_all_dependencies(job_name)
+
+        # Sort jobs: higher priority first, but only swap if no dependency conflict
+        result: list[str] = []
+        remaining = list(topo_order)
+
+        while remaining:
+            # Find all jobs that can be added (their deps are already in result)
+            ready: list[str] = [
+                job for job in remaining if all_deps[job].issubset(set(result))
+            ]
+
+            # Among ready jobs, pick the one with highest priority
+            if ready:
+                ready.sort(key=lambda j: self._jobs[j].priority, reverse=True)
+                next_job = ready[0]
+                result.append(next_job)
+                remaining.remove(next_job)
+            else:
+                # Should not happen if topo_order is valid
+                break
+
+        return result
+
+    def _get_all_dependencies(self, job_name: str) -> set[str]:
+        """Get all transitive dependencies of a job.
+
+        Args:
+            job_name: Name of the job
+
+        Returns:
+            Set of all job names that this job depends on (directly or indirectly)
+        """
+        deps: set[str] = set()
+        to_process = list(self._jobs[job_name].dependencies)
+
+        while to_process:
+            dep = to_process.pop()
+            if dep not in deps:
+                deps.add(dep)
+                to_process.extend(self._jobs[dep].dependencies)
+
+        return deps
 
     def execute(self, stop_on_failure: bool = True) -> bool:
         """Execute all jobs in dependency order.
@@ -196,6 +262,7 @@ class JobQueue:
         for job_name, job_data in data.items():
             dependencies: list[str] = []
             run_command: Optional[str] = None
+            priority: int = 0
 
             if job_data and isinstance(job_data, dict):
                 deps = job_data.get("dependencies", [])
@@ -203,8 +270,9 @@ class JobQueue:
                     dependencies = deps if isinstance(deps, list) else [deps]
 
                 run_command = job_data.get("run")
+                priority = job_data.get("priority", 0)
 
-            queue.add_job(job_name, dependencies, run_command)
+            queue.add_job(job_name, dependencies, run_command, priority)
 
         return queue
 
