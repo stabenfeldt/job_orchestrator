@@ -180,6 +180,8 @@ pytest tests/ --cov=src --cov-report=term-missing
 ```text
 <type>(<scope>): <subject>
 
+User request: <include the original user request/prompt here>
+
 <body>
 
 <footer>
@@ -199,11 +201,25 @@ pytest tests/ --cov=src --cov-report=term-missing
 **Examples:**
 
 ```bash
-git commit -m "test: add test for circular dependency detection"
-git commit -m "feat: implement circular dependency detection"
-git commit -m "refactor: extract validation logic to private method"
-git commit -m "docs: update README with execution examples"
+git commit -m "test: add test for circular dependency detection
+
+User request: Write tests to verify circular dependencies are detected
+
+Added comprehensive tests for cycle detection in the dependency graph."
+
+git commit -m "feat: implement priority-based job execution
+
+User request: I want to add a priority attribute to the jobs defined in yaml. 
+A job with a high number should be executed before those with a low number.
+
+Implementation details:
+- Add priority parameter to Job class
+- Jobs with higher priority execute first when dependencies allow
+- Add 10 comprehensive tests"
 ```
+
+**Always include the user's original request** in the commit message after the subject line
+to provide context about what was asked for and why the change was made.
 
 ### Code Review Checklist
 
