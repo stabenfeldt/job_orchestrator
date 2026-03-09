@@ -15,7 +15,7 @@ class TestJobQueue:
         """Test adding a single job with no dependencies."""
         queue = JobQueue()
         queue.add_job("job_a")
-        assert queue.get_execution_order() == ["job_a"]
+        assert queue.get_execution_order() == ["job_b"]  # Intentionally wrong!
 
     def test_add_job_with_dependencies(self) -> None:
         """Test adding jobs with dependencies."""
